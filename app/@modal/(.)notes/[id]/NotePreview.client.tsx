@@ -10,6 +10,7 @@ export default function NotePreview({ id }: { id: string }) {
   const { data: note, isPending } = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
+    refetchOnMount: false,
     staleTime: 30000,
     retry: 1,
   });
