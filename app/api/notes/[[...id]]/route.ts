@@ -1,11 +1,6 @@
 import { isNoteTag } from "@/types/note";
 import { isAxiosError } from "axios";
-import {
-  fetchNotes,
-  fetchNoteById,
-  createNote,
-  deleteNote,
-} from "@/lib/api/server";
+import { fetchNotes, fetchNoteById, createNote, deleteNote } from "@/lib/api";
 import { NextRequest } from "next/server";
 
 type Context = { params: Promise<{ id?: string[] }> };

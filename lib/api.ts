@@ -1,3 +1,4 @@
+import "server-only";
 import axios from "axios";
 import type {
   NoteTag,
@@ -5,7 +6,13 @@ import type {
   Note,
   FetchNotesResponse,
 } from "@/types/note";
-const api = axios.create({ baseURL: "/api" });
+
+const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
+const api = axios.create({
+  baseURL: "https://notehub-public.goit.study/api",
+  maxRedirects: 0,
+  headers: { Authorization: "Bearer " + token },
+});
 export async function fetchNotes(
   search = "",
   page = 1,
@@ -24,6 +31,7 @@ export async function fetchNotes(
 }
 
 export async function fetchNoteById(id: string): Promise<Note> {
+  if (!/^[\w-]+$/.test(id)) throw new Error("Invalid note id");
   const response = await api.get<Note>(`/notes/${id}`);
   return response.data;
 }

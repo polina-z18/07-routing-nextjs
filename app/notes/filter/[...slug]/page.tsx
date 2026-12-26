@@ -3,7 +3,7 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { fetchNotes } from "@/lib/api/server";
+import { fetchNotes } from "@/lib/api";
 import { isNoteTag } from "@/types/note";
 import { notFound } from "next/navigation";
 import NotesClient from "./Notes.client";
